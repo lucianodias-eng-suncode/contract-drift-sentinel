@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "contracts": [
+    {
+      "method": "GET",
+      "path": "/orders/{id}",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "access-control-allow-origin": "*"
+      },
+      "keys": {
+        "$": "object",
+        "$.id": "string",
+        "$.items": "array",
+        "$.items[]": "object",
+        "$.items[].sku": "string",
+        "$.note": "string"
+      }
+    }
+  ]
+}

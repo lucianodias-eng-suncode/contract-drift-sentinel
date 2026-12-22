@@ -1,0 +1,11 @@
+{
+  "name": "contract-drift-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Record the shape of API responses and detect breaking drift. No dependencies.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "drift": "bin/drift.js" },
+  "scripts": { "test": "node --test", "demo": "node bin/drift.js diff samples/baseline.json samples/current.json" }
+}
