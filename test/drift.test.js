@@ -54,7 +54,7 @@ test('command line exit codes and reports', () => {
 
 test('the HTML report escapes content', () => {
   const page = toHtml([{ severity: 'SAFE', code: 'ADDED_FIELD', endpoint: '<script>', detail: '"><img>' }], translator('en'));
-  assert.doesNotMatch(page, /<script>|<img>/);
+  assert.doesNotMatch(page, /<script|<img/i);
 });
 
 test('proxy records and replay compares', async () => {
@@ -98,4 +98,11 @@ test('the proxy forwards a request that sends Expect: 100-continue', async () =>
   });
   proxy.close(); upstream.close();
   assert.equal(status, 200);
+});
+
+test('replay refuses a contract path with unsafe characters', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'drift-'));
+  const file = join(dir, 'b.json');
+  writeFileSync(file, JSON.stringify({ version: 1, contracts: [{ method: 'GET', path: '/a b\r\n', keys: {}, headers: {} }] }));
+  assert.equal(await main(['replay', file, '--target', 'http://127.0.0.1:1', '--out', join(dir, 'c.json'), '--lang', 'en']), 1);
 });

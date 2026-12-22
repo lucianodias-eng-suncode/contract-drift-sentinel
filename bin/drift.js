@@ -20,6 +20,9 @@ export function load(file) {
   return data.contracts;
 }
 
+// Only plain URL path characters are replayed.
+const isAllowedPath = (path) => /^\/[A-Za-z0-9._~!$&'()*+,;=:@%{}[\]|^\/-]*$/.test(path);
+
 const save = (file, contracts) => writeFileSync(file, `${JSON.stringify({ version: 1, contracts }, null, 2)}\n`);
 
 export async function main(argv) {
@@ -46,9 +49,10 @@ export async function main(argv) {
       const contracts = [];
       // Only safe methods and literal paths are replayed, so a replay cannot change data.
       for (const c of load(first).filter((x) => ['GET', 'HEAD'].includes(x.method) && x.path.startsWith('/') && !x.path.includes('{id}'))) {
+        if (!isAllowedPath(c.path)) throw new Error(`${first}: unsafe path in contract file`);
         const url = new URL(values.target);
         url.pathname = url.pathname.replace(/\/$/, '') + c.path;
-        const res = await fetch(url, { method: c.method, redirect: 'manual', signal: AbortSignal.timeout(30000) });
+        const res = await fetch(url, { method: c.method === 'HEAD' ? 'HEAD' : 'GET', redirect: 'manual', signal: AbortSignal.timeout(30000) });
         contracts.push(contract({ method: c.method, url: c.path, status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() }));
       }
       const out = values.out ?? 'current.json';
