@@ -1,10 +1,12 @@
 # Contract Drift Sentinel
 
+**Documents, English · Português · Français:** [Project brief](contract-drift-sentinel-dec-2026.pdf) · [User manual](docs/contract-drift-sentinel-manual-dec-2026.pdf) · [Quick guide](docs/contract-drift-sentinel-quick-guide-dec-2026.pdf)
+
 **Record the shape of your API responses and fail the build when they change in a breaking way. No dependencies.**
 
 [![CI](https://github.com/lucianodias-eng-suncode/contract-drift-sentinel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/contract-drift-sentinel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **MVP kit:** [download the zip](https://github.com/lucianodias-eng-suncode/contract-drift-sentinel/releases/latest/download/contract-drift-sentinel.zip) · **[User guide](docs/USER-GUIDE.md)** · [Repository brief (PDF)](contract-drift-sentinel-dec-2026.pdf)
+> **MVP kit:** [download the zip](https://github.com/lucianodias-eng-suncode/contract-drift-sentinel/releases/latest/download/contract-drift-sentinel.zip) · **[User guide](docs/USER-GUIDE.md)**
 
 ## Overview
 
